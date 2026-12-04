@@ -31,23 +31,23 @@ Open http://localhost:8080 and press `Ctrl + C` in the terminal to stop.
 ## Screenshots
 
 ### Home page
-![Home page](<img width="1347" height="679" alt="image" src="https://github.com/user-attachments/assets/3d099f84-6ef3-4325-ada6-e2760512559c" />
+![Home page](<img width="1347" height="679" alt="Screenshot 2026-12-04 113731" src="https://github.com/user-attachments/assets/942bde31-c8b7-4b09-9193-570ebd272bf1" />
+
 )
 
 ### Price and risk
-![Price and risk results](<img width="1358" height="637" alt="image" src="https://github.com/user-attachments/assets/1521b511-53f0-4fdd-88c1-b80d68749a45" />
+![Price and risk results](<img width="1358" height="637" alt="Screenshot 2026-12-04 113802" src="https://github.com/user-attachments/assets/34c0dcbd-b4eb-4a8c-a462-ce45f4228824" />
+
 )
 
 ### Price vs yield chart and cash flows
 ![Chart and cash flow schedule](<img width="1342" height="618" alt="image" src="https://github.com/user-attachments/assets/ddd7827f-fc77-4a0d-be34-e6b602750bc5" />
 )
 
-### Find yield
-![Find yield](<img width="1283" height="628" alt="image" src="https://github.com/user-attachments/assets/6322a600-82db-4dd3-85cd-31dc2a624399" />
-)
 
 ### Market curve
-![Zero curve pricing](<img width="1350" height="641" alt="image" src="https://github.com/user-attachments/assets/b9f51ad3-98c8-4033-8c57-3e6c087dcd93" />
+![Zero curve pricing](<img width="1350" height="641" alt="image" src="https://github.com/user-attachments/assets/ca6694c9-f2fd-49a2-805b-addcd49b0e33" />
+
 )
 
 ## Features
