@@ -41,8 +41,8 @@ Open http://localhost:8080 and press `Ctrl + C` in the terminal to stop.
 )
 
 ### Price vs yield chart and cash flows
-![Chart and cash flow schedule](<img width="1342" height="618" alt="image" src="https://github.com/user-attachments/assets/ddd7827f-fc77-4a0d-be34-e6b602750bc5" />
-)
+![Chart and cash flow schedule](<img width="1342" height="618" alt="Screenshot 2026-12-04 113851" src="https://github.com/user-attachments/assets/28b801bc-ba94-4e48-86a4-369c2fabe82e" />
+
 
 
 ### Market curve
