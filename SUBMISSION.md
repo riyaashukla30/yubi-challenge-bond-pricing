@@ -1,9 +1,9 @@
 # Submission: Problem 1 – High-Precision Bond Pricing Engine
 
 Candidate Name: Riya Shukla
-Institution & Roll Identifier: VIT Bhopal | [ROLL NUMBER]
-GitHub Repository Link: [URL]
-Target Commit Hash: [SHA]
+Institution & Roll Identifier: VIT Bhopal | [23BCE11293]
+GitHub Repository Link: [https://github.com/riyaashukla30/yubi-challenge-bond-pricing.git]
+
 
 ## 1. Problem Definition
 Given a bond's term sheet and market data, compute its price, yield and risk correctly and repeatably, fast enough for large portfolios. Small convention mistakes (day count, stubs, month-ends) change prices.
@@ -72,4 +72,4 @@ Flaw found: for a 30/360 stub from the 30th to the 31st, the period has zero day
 
 Diagnosis and fix: a targeted edge-case probe exposed it. The elapsed share is now 0 when the period has zero days, and a regression test covers it.
 
-[Add your own review notes and changes here.]
+I built and ran the application locally on Windows with Maven, and checked the price API response. I asked for a web interface and chose its theme.
