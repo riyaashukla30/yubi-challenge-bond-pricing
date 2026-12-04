@@ -1,0 +1,12 @@
+{
+  "bond": {
+    "issueDate": "2025-03-15",
+    "maturityDate": "2031-03-15",
+    "couponRate": 0.08,
+    "frequency": 2,
+    "dayCount": "THIRTY_360",
+    "businessDay": "MODIFIED_FOLLOWING"
+  },
+  "settlement": "2026-12-03",
+  "yield": 0.09
+}

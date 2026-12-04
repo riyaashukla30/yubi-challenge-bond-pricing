@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bond Pricing Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="logo">%</span> Bond Pricing Engine</a>
+    <nav>
+      <a href="#workspace">Calculator</a>
+      <a href="#method">How it works</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <h1>Know what a bond is really worth.</h1>
+    <p>Price, yield, risk and cash flows for fixed rate and amortising bonds, using market day count conventions.</p>
+    <a class="button" href="#workspace">Price a bond</a>
+  </section>
+
+  <main id="workspace">
+    <section class="panel" id="terms">
+      <h2>Term sheet</h2>
+      <div class="fields">
+        <label>Issue date <input type="date" id="issueDate" value="2025-03-15"></label>
+        <label>Maturity date <input type="date" id="maturityDate" value="2031-03-15"></label>
+        <label>Settlement date <input type="date" id="settlement" value="2026-12-03"></label>
+        <label>Coupon rate (%) <input type="number" id="coupon" value="8" step="any"></label>
+        <label>Coupons per year
+          <select id="frequency"><option>1</option><option selected>2</option><option>4</option><option>12</option></select>
+        </label>
+        <label>Day count
+          <select id="dayCount">
+            <option value="THIRTY_360">30/360</option>
+            <option value="THIRTY_E_360">30E/360</option>
+            <option value="ACT_360">ACT/360</option>
+            <option value="ACT_365F">ACT/365F</option>
+            <option value="ACT_ACT_ICMA">ACT/ACT ICMA</option>
+          </select>
+        </label>
+        <label>Weekend payment rule
+          <select id="businessDay">
+            <option value="MODIFIED_FOLLOWING">Modified following</option>
+            <option value="FOLLOWING">Following</option>
+            <option value="NONE">No adjustment</option>
+          </select>
+        </label>
+      </div>
+      <details>
+        <summary>Amortising bond? Add principal repayments</summary>
+        <label>One "coupon date, amount" per line, for example 2029-03-15, 40
+          <textarea id="repayments" rows="3"></textarea>
+        </label>
+      </details>
+    </section>
+
+    <div class="tabs">
+      <button type="button" class="active" data-tab="price">Price and risk</button>
+      <button type="button" data-tab="yield">Find yield</button>
+      <button type="button" data-tab="curve">Market curve</button>
+      <button type="button" data-tab="demand">Demand elasticity</button>
+    </div>
+
+    <p id="error" role="alert"></p>
+
+    <div class="tab" id="tab-price">
+      <section class="panel inline">
+        <label>Market yield (%) <input type="number" id="yield" value="9" step="any"></label>
+        <button type="button" class="button" id="priceButton">Calculate</button>
+      </section>
+      <div id="priceResult" hidden>
+        <div class="cards" id="cards"></div>
+        <section class="panel">
+          <h2>Clean price at different yields</h2>
+          <svg id="chart" viewBox="0 0 640 290" role="img" aria-label="Clean price at different yields"></svg>
+        </section>
+        <section class="panel">
+          <h2>Cash flow schedule</h2>
+          <div class="scroll"><table id="flows"></table></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-yield" hidden>
+      <section class="panel inline">
+        <label>Clean price <input type="number" id="cleanPrice" value="96.487989" step="any"></label>
+        <button type="button" class="button" id="yieldButton">Find yield</button>
+        <output id="yieldResult"></output>
+      </section>
+    </div>
+
+    <div class="tab" id="tab-curve" hidden>
+      <section class="panel">
+        <h2>Price from a zero curve</h2>
+        <label>One "years, zero rate %" per line
+          <textarea id="curve" rows="5">0.5, 6.8
+1, 7.1
+3, 7.6
+5, 8.0
+10, 8.4</textarea>
+        </label>
+        <div class="inline">
+          <label>Spread (basis points) <input type="number" id="spread" value="100" step="any"></label>
+          <button type="button" class="button" id="curveButton">Price on curve</button>
+          <output id="curveResult"></output>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab" id="tab-demand" hidden>
+      <section class="panel">
+        <h2>Price elasticity of demand</h2>
+        <label>One observed "price, quantity" per line
+          <textarea id="observations" rows="6">95, 1200
+98, 1100
+100, 1040
+102, 990
+105, 915</textarea>
+        </label>
+        <div class="inline">
+          <button type="button" class="button" id="demandButton">Estimate elasticity</button>
+          <output id="demandResult"></output>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="method" id="method">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Build the schedule</strong>Coupon dates are generated backwards from maturity.</li>
+      <li><strong>Apply conventions</strong>The day count decides accrued interest and coupon amounts.</li>
+      <li><strong>Discount cash flows</strong>The dirty price is the present value of every future payment.</li>
+      <li><strong>Measure risk</strong>Duration, convexity and DV01 show sensitivity to yield.</li>
+    </ol>
+  </section>
+
+  <footer>Built by Riya Shukla with Java 21 and Spring Boot. Prices are per 100 face value.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

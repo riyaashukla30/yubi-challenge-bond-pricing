@@ -1,0 +1,15 @@
+name: ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, test and run demo
+        run: make run
+      - name: API smoke test
+        run: |
+          docker run -d -p 8080:8080 bond-pricing java -jar app.jar
+          curl --fail --retry 20 --retry-delay 2 --retry-all-errors \
+            -H 'Content-Type: application/json' \
+            -d @sample-request.json http://localhost:8080/api/price
